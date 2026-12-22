@@ -34,23 +34,8 @@ void workerThreadStart(WorkerArgs * const args) {
     // to compute a part of the output image.  For example, in a
     // program that uses two threads, thread 0 could compute the top
     // half of the image and thread 1 could compute the bottom half.
-    unsigned int numRows{args->height / args->numThreads};
-    unsigned int startRow{};
-    unsigned int modulo{args->height % args->numThreads};
-
-    if (modulo != 0) {
-       if (args->threadId == 0) {
-        startRow = 0;
-        numRows += modulo;
-       }
-       else 
-        startRow = numRows + modulo + numRows * (args->threadId - 1);
-    }
-    else 
-        startRow = numRows * (args->threadId);
-    mandelbrotSerial(args->x0, args->y0, args->x1, args->y1, args->width, args->height, startRow, numRows, args->maxIterations, args->output);
-
-   
+    for (unsigned int startRow = args->threadId; startRow < args->height; startRow += args->numThreads)
+        mandelbrotSerial(args->x0, args->y0, args->x1, args->y1, args->width, args->height, startRow, 1, args->maxIterations, args->output);
 }
 
 //
