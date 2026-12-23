@@ -126,7 +126,7 @@ void initValue(float* values, int* exponents, float* output, float* gold, unsign
 bool verifyResult(float* values, int* exponents, float* output, float* gold, int N) {
   int incorrect = -1;
   float epsilon = 0.00001;
-  for (int i=0; i<N; i++) {
+  for (int i=0; i<N+VECTOR_WIDTH; i++) {
     if ( abs(output[i] - gold[i]) > epsilon ) {
       incorrect = i;
       break;
@@ -189,7 +189,7 @@ void absVector(float* values, float* output, int N) {
   for (int i=0; i<N; i+=VECTOR_WIDTH) {
 
     // All ones
-    maskAll = _cs149_init_ones();
+    maskAll = _cs149_init_ones(N-i);
 
     // All zeros
     maskIsNegative = _cs149_init_ones(0);
@@ -204,7 +204,10 @@ void absVector(float* values, float* output, int N) {
     _cs149_vsub_float(result, zero, x, maskIsNegative);      //   output[i] = -x;
 
     // Inverse maskIsNegative to generate "else" mask
-    maskIsNotNegative = _cs149_mask_not(maskIsNegative);     // } else {
+    __cs149_mask inverted = _cs149_mask_not(maskIsNegative);
+
+    // Just keep the final valid value
+    maskIsNotNegative = _cs149_mask_and(inverted, maskAll);     // } else {
 
     // Execute instruction ("else" clause)
     _cs149_vload_float(result, values+i, maskIsNotNegative); //   output[i] = x; }
