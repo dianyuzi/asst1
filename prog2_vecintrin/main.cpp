@@ -63,9 +63,6 @@ int main(int argc, char * argv[]) {
   clampedExpSerial(values, exponents, gold, N);
   clampedExpVector(values, exponents, output, N);
 
-  absSerial(values, gold, N);
-  absVector(values, output, N);
-
   printf("\e[1;31mCLAMPED EXPONENT\e[0m (required) \n");
   bool clampedCorrect = verifyResult(values, exponents, output, gold, N);
   if (printLog) CS149Logger.printLog();
@@ -253,8 +250,37 @@ void clampedExpVector(float* values, int* exponents, float* output, int N) {
   // N and VECTOR_WIDTH, not just when VECTOR_WIDTH divides N
   //
   
-}
+  __cs149_vec_float result {};
+  __cs149_vec_int exponents_vector {};
+  __cs149_vec_float x {};
+  __cs149_mask maskValid {};
+  __cs149_vec_int zero = _cs149_vset_int(0);
+  __cs149_vec_int ones = _cs149_vset_int(1);
+  __cs149_vec_float boundary = _cs149_vset_float(9.999999f);
 
+  for (int i = 0; i < N; i += VECTOR_WIDTH) {
+      maskValid = _cs149_init_ones(N - i);
+
+      _cs149_vset_float(result, 1.0f, maskValid);
+        
+      _cs149_vload_float(x, values + i, maskValid);
+
+      _cs149_vload_int(exponents_vector, exponents + i, maskValid);
+    
+      int max_exponent = *std::max_element(exponents + i, exponents + i + VECTOR_WIDTH);
+
+      for (int n = 0;n < max_exponent; n++) {
+          __cs149_mask maskMultiply {};
+          _cs149_vgt_int(maskMultiply, exponents_vector, zero, maskValid);
+          _cs149_vmult_float(result, result, x, maskMultiply);
+          _cs149_vsub_int(exponents_vector, exponents_vector,ones,maskMultiply);
+      }
+      __cs149_mask maskBoundary;
+      _cs149_vgt_float(maskBoundary, result, boundary, maskValid);
+      _cs149_vset_float(result, 9.999999f, maskBoundary);
+      _cs149_vstore_float(output + i, result, maskValid);
+    }
+}
 // returns the sum of all elements in values
 float arraySumSerial(float* values, int N) {
   float sum = 0;
@@ -280,4 +306,3 @@ float arraySumVector(float* values, int N) {
 
   return 0.0;
 }
-
