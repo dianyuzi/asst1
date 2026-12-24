@@ -15,4 +15,4 @@ myexp: build/CS149intrin.o build/logger.o main.cpp
 	g++ -I../common build/logger.o build/CS149intrin.o main.cpp -o $@
 
 clean:
-	rm -r $(BUILD)
+	rm -fr $(BUILD) myexp
