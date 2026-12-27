@@ -103,3 +103,107 @@ Of cause,it's necessary to meansure these data for multiple times to prevent err
 ```
 ### Improved output
 
+[mandelbrot serial]:		[270.428] ms
+Wrote image file mandelbrot-serial.ppm
+[mandelbrot ispc]:		[45.132] ms
+Wrote image file mandelbrot-ispc.ppm
+				(5.99x speedup from ISPC)
+[mandelbrot serial]:		[269.329] ms
+Wrote image file mandelbrot-serial.ppm
+[mandelbrot ispc]:		[45.230] ms
+Wrote image file mandelbrot-ispc.ppm
+[mandelbrot multicore ispc]:	[19.772] ms
+Wrote image file mandelbrot-task-ispc.ppm
+				(5.95x speedup from ISPC)
+				(13.62x speedup from task ISPC)
+[mandelbrot serial]:		[161.241] ms
+Wrote image file mandelbrot-serial.ppm
+[mandelbrot ispc]:		[31.696] ms
+Wrote image file mandelbrot-ispc.ppm
+				(5.09x speedup from ISPC)
+[mandelbrot serial]:		[160.678] ms
+Wrote image file mandelbrot-serial.ppm
+[mandelbrot ispc]:		[31.564] ms
+Wrote image file mandelbrot-ispc.ppm
+[mandelbrot multicore ispc]:	[12.187] ms
+Wrote image file mandelbrot-task-ispc.ppm
+				(5.09x speedup from ISPC)
+				(13.18x speedup from task ISPC)
+[mandelbrot serial]:		[271.141] ms
+Wrote image file mandelbrot-serial.ppm
+[mandelbrot ispc]:		[45.430] ms
+Wrote image file mandelbrot-ispc.ppm
+				(5.97x speedup from ISPC)
+[mandelbrot serial]:		[160.965] ms
+Wrote image file mandelbrot-serial.ppm
+[mandelbrot ispc]:		[31.619] ms
+Wrote image file mandelbrot-ispc.ppm
+				(5.09x speedup from ISPC)
+[mandelbrot serial]:		[270.674] ms
+Wrote image file mandelbrot-serial.ppm
+[mandelbrot ispc]:		[45.543] ms
+Wrote image file mandelbrot-ispc.ppm
+[mandelbrot multicore ispc]:	[13.807] ms
+Wrote image file mandelbrot-task-ispc.ppm
+				(5.94x speedup from ISPC)
+				(19.60x speedup from task ISPC)
+[mandelbrot serial]:		[161.835] ms
+Wrote image file mandelbrot-serial.ppm
+[mandelbrot ispc]:		[31.845] ms
+Wrote image file mandelbrot-ispc.ppm
+[mandelbrot multicore ispc]:	[8.437] ms
+Wrote image file mandelbrot-task-ispc.ppm
+				(5.08x speedup from ISPC)
+				(19.18x speedup from task ISPC)
+[mandelbrot serial]:		[272.779] ms
+Wrote image file mandelbrot-serial.ppm
+[mandelbrot ispc]:		[45.989] ms
+Wrote image file mandelbrot-ispc.ppm
+				(5.93x speedup from ISPC)
+[mandelbrot serial]:		[163.838] ms
+Wrote image file mandelbrot-serial.ppm
+[mandelbrot ispc]:		[32.449] ms
+Wrote image file mandelbrot-ispc.ppm
+				(5.05x speedup from ISPC)
+[mandelbrot serial]:		[270.430] ms
+Wrote image file mandelbrot-serial.ppm
+[mandelbrot ispc]:		[46.379] ms
+Wrote image file mandelbrot-ispc.ppm
+[mandelbrot multicore ispc]:	[10.020] ms
+Wrote image file mandelbrot-task-ispc.ppm
+				(5.83x speedup from ISPC)
+				(26.99x speedup from task ISPC)
+[mandelbrot serial]:		[160.924] ms
+Wrote image file mandelbrot-serial.ppm
+[mandelbrot ispc]:		[31.626] ms
+Wrote image file mandelbrot-ispc.ppm
+[mandelbrot multicore ispc]:	[8.556] ms
+Wrote image file mandelbrot-task-ispc.ppm
+				(5.09x speedup from ISPC)
+				(18.81x speedup from task ISPC)
+[mandelbrot serial]:		[271.382] ms
+Wrote image file mandelbrot-serial.ppm
+[mandelbrot ispc]:		[45.562] ms
+Wrote image file mandelbrot-ispc.ppm
+				(5.96x speedup from ISPC)
+[mandelbrot serial]:		[161.920] ms
+Wrote image file mandelbrot-serial.ppm
+[mandelbrot ispc]:		[31.568] ms
+Wrote image file mandelbrot-ispc.ppm
+				(5.13x speedup from ISPC)
+[mandelbrot serial]:		[271.774] ms
+Wrote image file mandelbrot-serial.ppm
+[mandelbrot ispc]:		[44.932] ms
+Wrote image file mandelbrot-ispc.ppm
+[mandelbrot multicore ispc]:	[8.740] ms
+Wrote image file mandelbrot-task-ispc.ppm
+				(6.05x speedup from ISPC)
+				(31.09x speedup from task ISPC)
+[mandelbrot serial]:		[163.585] ms
+Wrote image file mandelbrot-serial.ppm
+[mandelbrot ispc]:		[31.992] ms
+Wrote image file mandelbrot-ispc.ppm
+[mandelbrot multicore ispc]:	[6.419] ms
+Wrote image file mandelbrot-task-ispc.ppm
+				(5.11x speedup from ISPC)
+				(25.48x speedup from task ISPC)
